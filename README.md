@@ -25,9 +25,14 @@ internet through an ngrok tunnel. Built for the assignment
 | `screenshots/03-app-ngrok-public-url-browser.png` | App opened on the ngrok public URL |
 | `screenshots/04-ngrok-terminal-active-tunnel.png` | ngrok terminal with the active tunnel |
 | `screenshots/05-about-endpoint-localhost.png` | `/about` endpoint (extra) |
+| `screenshots/06-ngrok-inspector-requests.png` | ngrok inspector showing requests through the tunnel (extra) |
+| `screenshots/07-public-url-on-phone.jpg` | Public URL opened on a phone (extra) |
+| `screenshots/08-app-stopped-ERR_NGROK_8012.jpg` | Task 6: ngrok error after the app is stopped (extra) |
+| `screenshots/09-about-endpoint-ngrok-public-url.png` | `/about` opened on the ngrok public URL (extra) |
+| `screenshots/10-tunnel-stopped-ERR_NGROK_3200.png` | Task 6: ngrok error after the tunnel is stopped (extra) |
 
 Public URL used: https://9c80-2406-2d40-f46-8b08-1415-c8ef-18c-256.ngrok-free.app
-(free ngrok URL, live only while the tunnel runs).
+(free ngrok URL, live only while the tunnel runs; it changed after the Task 6 restart test, see `REPORT.md`).
 
 Written explanation of how ngrok works: last section of [`REPORT.md`](REPORT.md).
 

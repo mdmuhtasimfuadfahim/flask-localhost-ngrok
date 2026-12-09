@@ -98,10 +98,10 @@ Forwarding   https://9c80-2406-2d40-f46-8b08-1415-c8ef-18c-256.ngrok-free.app  -
 | Check | Result |
 |-------|--------|
 | Public URL opens in my browser | Yes — see `03-app-ngrok-public-url-browser.png` |
-| `/about` works over the public URL | _<FILL IN: yes>_ |
-| `curl -s <PUBLIC_URL>/health` | _<FILL IN the JSON>_ |
-| Shared with another person on a different network / mobile data | _<FILL IN: who, what device, result>_ |
-| Requests visible in the ngrok inspector at http://localhost:4040 | _<FILL IN: yes>_ |
+| `/about` works over the public URL | Yes — `09-about-endpoint-ngrok-public-url.png` |
+| `curl -s <PUBLIC_URL>/health` | `{"app":"Flask ngrok Demo","status":"ok","version":"1.0.0"}` |
+| Shared with another person on a different network / mobile data | Opened on my phone (Chrome on Android) through the public URL — `07-public-url-on-phone.jpg` |
+| Requests visible in the ngrok inspector at http://localhost:4040 | Yes — `06-ngrok-inspector-requests.png` shows `GET /`, `GET /health` (200) |
 
 Screenshots: `screenshots/01-app-running-terminal.png`, `screenshots/03-app-ngrok-public-url-browser.png`,
 `screenshots/04-ngrok-terminal-active-tunnel.png`.
@@ -110,11 +110,11 @@ Screenshots: `screenshots/01-app-running-terminal.png`, `screenshots/03-app-ngro
 
 | # | Action | Observed result |
 |---|--------|-----------------|
-| 1 | Stopped the Flask app, kept ngrok up, reloaded the public URL | _<FILL IN: expected ngrok error page ERR_NGROK_8012 — tunnel alive, nothing listening on 5000>_ |
-| 2 | Restarted the app, reloaded | _<FILL IN: page loads again on the same public URL>_ |
-| 3 | Stopped the ngrok tunnel, reloaded the public URL | _<FILL IN: ERR_NGROK_3200, tunnel not found — the address stopped existing>_ |
-| 4 | Restarted `ngrok http 5000` | _<FILL IN: new tunnel came up>_ |
-| 5 | Compared URLs | First: `<FILL IN>` · Second: `<FILL IN>` → **changed / unchanged** |
+| 1 | Stopped the Flask app, kept ngrok up, reloaded the public URL | ngrok error page **ERR_NGROK_8012** — traffic reached the ngrok agent, but `dial tcp 127.0.0.1:5000: connection refused` (`08-app-stopped-ERR_NGROK_8012.jpg`) |
+| 2 | Restarted the app, reloaded | After restarting Flask the same public URL worked again (`/about` loaded, `09-about-endpoint-ngrok-public-url.png`). The tunnel itself never went down, so the URL did not change |
+| 3 | Stopped the ngrok tunnel, reloaded the public URL | **ERR_NGROK_3200** — "The endpoint … is offline" (`10-tunnel-stopped-ERR_NGROK_3200.png`). The public address stopped existing |
+| 4 | Restarted `ngrok http 5000` | New tunnel came up: `Session Status online`, forwarding to `http://localhost:5000` |
+| 5 | Compared URLs | First: `https://9c80-2406-2d40-f46-8b08-1415-c8ef-18c-256.ngrok-free.app` · Second: `https://7412-150-228-135-226.ngrok-free.app` → **changed** |
 
 On the free plan the subdomain is random, so every restart hands out a new URL.
 A fixed address requires a reserved domain (`ngrok http --domain=<your>.ngrok-free.app`)
