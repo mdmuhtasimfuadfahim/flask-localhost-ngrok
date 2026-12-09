@@ -1,7 +1,8 @@
 # Assignment Report — Host a Python Web Application Locally and Expose It Using ngrok
 
-**Student:** _<FILL IN: your name>_
-**Date:** _<FILL IN>_
+**Student:** M. Ataur Rahman
+**Course:** Ostad DevOps
+**Date:** 9 December 2026
 **Machine / OS:** macOS (Darwin), Python 3.14.7
 **Project folder:** `devops-projects/flask-localhost-ngrok`
 
@@ -38,7 +39,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:5000/
 $ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:5000/about
 200
 $ curl -s http://localhost:5000/health
-{"app":"YOPM Ngrok Demo","status":"ok","version":"1.0.0"}
+{"app":"Flask ngrok Demo","status":"ok","version":"1.0.0"}
 ```
 
 Private IP of the machine:
@@ -52,7 +53,7 @@ Reached over the private IP as well:
 
 ```
 $ curl -s http://192.168.1.75:5000/health
-{"app":"YOPM Ngrok Demo","status":"ok","version":"1.0.0"}
+{"app":"Flask ngrok Demo","status":"ok","version":"1.0.0"}
 ```
 
 The Flask access log confirms both routes, loopback and LAN:
@@ -64,7 +65,7 @@ The Flask access log confirms both routes, loopback and LAN:
 ```
 
 Browser check: homepage and `/about` both render — see
-`screenshots/02-localhost-homepage.png`.
+`screenshots/02-app-localhost-browser.png` and `screenshots/05-about-endpoint-localhost.png`.
 
 ## Task 4 — Install and configure ngrok
 
@@ -72,8 +73,8 @@ Browser check: homepage and `/about` both render — see
 |------|---------|--------|
 | Account | https://dashboard.ngrok.com/signup | created |
 | Install | `brew install ngrok` | installed at `/opt/homebrew/bin/ngrok` |
-| Authtoken | `ngrok config add-authtoken <YOUR_AUTHTOKEN>` | _<FILL IN: "Authtoken saved to configuration file ...">_ |
-| Verify | `ngrok version` / `ngrok config check` | _<FILL IN the output>_ |
+| Authtoken | `ngrok config add-authtoken <YOUR_AUTHTOKEN>` | already saved in `~/Library/Application Support/ngrok/ngrok.yml` |
+| Verify | `ngrok version` / `ngrok config check` | `ngrok version 3.34.1` · `Valid configuration file at /Users/.../ngrok/ngrok.yml` |
 
 The authtoken itself is deliberately not written down here — it is a secret.
 
@@ -87,21 +88,23 @@ Terminal 2: ngrok http 5000
 ngrok forwarding line:
 
 ```
-Forwarding   <FILL IN: https://xxxxxxxx.ngrok-free.app>  ->  http://localhost:5000
+Forwarding   https://9c80-2406-2d40-f46-8b08-1415-c8ef-18c-256.ngrok-free.app  ->  http://localhost:5000
 ```
 
-**Public URL:** `<FILL IN>`
+**Public URL:** https://9c80-2406-2d40-f46-8b08-1415-c8ef-18c-256.ngrok-free.app
+
+(Free-plan URL: it only works while the tunnel is running, and changes on restart.)
 
 | Check | Result |
 |-------|--------|
-| Public URL opens in my browser | _<FILL IN: yes>_ |
+| Public URL opens in my browser | Yes — see `03-app-ngrok-public-url-browser.png` |
 | `/about` works over the public URL | _<FILL IN: yes>_ |
 | `curl -s <PUBLIC_URL>/health` | _<FILL IN the JSON>_ |
 | Shared with another person on a different network / mobile data | _<FILL IN: who, what device, result>_ |
 | Requests visible in the ngrok inspector at http://localhost:4040 | _<FILL IN: yes>_ |
 
-Screenshots: `screenshots/03-ngrok-public-url.png`,
-`screenshots/04-ngrok-terminal-tunnel.png`.
+Screenshots: `screenshots/01-app-running-terminal.png`, `screenshots/03-app-ngrok-public-url-browser.png`,
+`screenshots/04-ngrok-terminal-active-tunnel.png`.
 
 ## Task 6 — Testing and troubleshooting
 

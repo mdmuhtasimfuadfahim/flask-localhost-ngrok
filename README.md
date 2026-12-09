@@ -1,6 +1,6 @@
 # Host a Python Web Application Locally and Expose It Using ngrok
 
-A small Flask application that runs on `localhost:5000` and is published to the
+Ostad DevOps assignment by **M. Ataur Rahman**. A small Flask application that runs on `localhost:5000` and is published to the
 internet through an ngrok tunnel. Built for the assignment
 *"Host a Python Web Application Locally and Expose It Using ngrok"*.
 
@@ -14,8 +14,22 @@ internet through an ngrok tunnel. Built for the assignment
 | `scripts/run-ngrok.sh` | Opens the ngrok tunnel to port 5000 |
 | `scripts/smoke-test.sh` | Checks every endpoint over localhost, private IP, public URL |
 | `REPORT.md` | The written answers + explanation to submit |
-| `SUBMISSION.md` | Checklist of everything to hand in |
-| `screenshots/` | Put the four required screenshots here |
+| `screenshots/` | The required screenshots (see below) |
+
+## Submission evidence (check the `screenshots/` folder)
+
+| File | Shows |
+|------|-------|
+| `screenshots/01-app-running-terminal.png` | Python app running in the terminal |
+| `screenshots/02-app-localhost-browser.png` | App opened on localhost:5000 |
+| `screenshots/03-app-ngrok-public-url-browser.png` | App opened on the ngrok public URL |
+| `screenshots/04-ngrok-terminal-active-tunnel.png` | ngrok terminal with the active tunnel |
+| `screenshots/05-about-endpoint-localhost.png` | `/about` endpoint (extra) |
+
+Public URL used: https://9c80-2406-2d40-f46-8b08-1415-c8ef-18c-256.ngrok-free.app
+(free ngrok URL, live only while the tunnel runs).
+
+Written explanation of how ngrok works: last section of [`REPORT.md`](REPORT.md).
 
 ## Endpoints
 
@@ -54,7 +68,7 @@ Shortcut that does the venv, install and run in one step:
 Optional — put your name on the pages:
 
 ```bash
-STUDENT_NAME="Your Name" ./scripts/run-app.sh
+STUDENT_NAME="M. Ataur Rahman" ./scripts/run-app.sh
 ```
 
 ## Task 3 — Access through localhost and private IP

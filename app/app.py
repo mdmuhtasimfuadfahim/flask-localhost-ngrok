@@ -7,9 +7,9 @@ from flask import Flask, jsonify, render_template_string
 
 app = Flask(__name__)
 
-APP_NAME = "YOPM Ngrok Demo"
+APP_NAME = "Flask ngrok Demo"
 APP_VERSION = "1.0.0"
-STUDENT_NAME = os.environ.get("STUDENT_NAME", "Your Name Here")
+STUDENT_NAME = os.environ.get("STUDENT_NAME", "M. Ataur Rahman")
 
 PAGE = """<!doctype html>
 <html lang="en">
